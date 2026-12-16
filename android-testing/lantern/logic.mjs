@@ -1,5 +1,21 @@
 // A self-contained, in-memory recruiting vignette. No connection to a save slot.
 export const DT = 1 / 60;
+// Both animation frames and the foreground fallback read the same monotonic
+// clock. Consume every complete simulation tick once, even on a slow display.
+export class MissionClock {
+  constructor(now=0){this.reset(now);}
+  reset(now){this.last=now;this.fraction=0;}
+  take(now){
+    if(now<=this.last)return 0;
+    const gap=now-this.last;this.last=now;
+    // A stalled foreground tab must never replay a lethal stretch unattended.
+    if(gap>=1200){this.fraction=0;return -1;}
+    this.fraction+=gap*.060;
+    const steps=Math.floor(this.fraction+1e-9);
+    this.fraction-=steps;
+    return steps;
+  }
+}
 export const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 export const distance = (a, b) => Math.hypot(a.x-b.x, a.y-b.y);
 export const pt = (x, y) => ({ x, y });

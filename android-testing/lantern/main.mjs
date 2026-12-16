@@ -1,5 +1,5 @@
-import {DT,Street,Run,clamp,pt,distance} from './logic.mjs';
-import {View} from './street.mjs';
+import {DT,Street,Run,MissionClock,clamp,pt,distance} from './logic.mjs?v=2';
+import {View} from './street.mjs?v=2';
 import {Sound} from './sound.mjs';
 import {words,language} from './words.mjs';
 
@@ -12,7 +12,8 @@ const needle=el.power.firstElementChild,progress=el['use-progress'].firstElement
 const knob=el.stick.firstElementChild;
 let lang=language((new URL(location.href).searchParams.get('lang')||navigator.language||'en').toLowerCase().split('-')[0]);
 let w=words[lang],mode='title',view,street,run,loading=true,failed=false;
-let keys=new Set(),finger=null,dash=null,axis=pt(0,0),t=0,alpha=0,stamp=0,anim=0,flash=0;
+const missionClock=new MissionClock();
+let keys=new Set(),finger=null,dash=null,axis=pt(0,0),t=0,stamp=0,anim=0,flash=0,backup=0;
 let sprintLock=false,pressStarted=0;
 let notice=null,best=[Infinity,Infinity],lastStage=-1,lastHp=-1;
 const touchUI=()=>mobile.matches||view?.tall||view?.vw<=760;
@@ -54,7 +55,8 @@ function scene(next){
   el.overlay.hidden=playing||mode==='title';el.opening.hidden=mode!=='title';
   el.wash.style.opacity='0';flash=0;
   text(el.load,'');el.load.hidden=true;
-  resetInput();alpha=0;stamp=0;
+  resetInput();stamp=0;missionClock.reset(performance.now());
+  if(backup){clearTimeout(backup);backup=0;}
   if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
   if(!el.overlay.hidden)summary();
   if(playing)updateHud();
@@ -204,23 +206,34 @@ function paint(){
   view.frame(run,t,quiet.matches);
   if(mode==='play')updateHud();
 }
-function draw(ms){
-  anim=0;if(document.hidden||!view)return;
-  const play=mode==='play';
-  const elapsed=stamp?Math.max(0,(ms-stamp)/1000):0;
-  if(play||mode==='title'&&(!quiet.matches||!stamp)){
-    if(play||elapsed>=1/30||!stamp){
-      stamp=ms;t+=Math.min(.11,elapsed);
-      if(play){
-        alpha+=Math.min(.18,elapsed);
-        while(alpha>=DT&&mode==='play'){alpha-=DT;tick();}
-      }
-      paint();
-    }
-  }else stamp=0;
-  if(mode==='play'||(mode==='title'&&!quiet.matches))wake();
+function advance(ms){
+  const n=missionClock.take(ms);
+  if(n<0){pause();return;}
+  if(n===0)return;
+  for(let i=0;i<n&&mode==='play';i++){t+=DT;tick();}
+  if(mode==='play')paint();
 }
-function wake(){if(!anim&&!document.hidden)anim=requestAnimationFrame(draw);}
+function stalledFrame(){
+  backup=0;
+  if(document.hidden||!view||mode!=='play')return;
+  const ms=performance.now();
+  if(ms-missionClock.last>=45)advance(ms);
+  wake();
+}
+function draw(){
+  anim=0;if(document.hidden||!view)return;
+  const ms=performance.now();
+  if(mode==='play')advance(ms);
+  else if(mode==='title'&&!quiet.matches&&(!stamp||ms-stamp>=1000/30)){
+    t+=stamp?Math.min(.11,(ms-stamp)/1000):0;stamp=ms;paint();
+  }
+  wake();
+}
+function wake(){
+  if(document.hidden)return;
+  if(!anim&&(mode==='play'||(mode==='title'&&!quiet.matches)))anim=requestAnimationFrame(draw);
+  if(!backup&&mode==='play')backup=setTimeout(stalledFrame,64);
+}
 function unhide(){if(document.hidden){pause();resetInput();audio.sync(false);}else{stamp=0;audio.sync(mode!=='paused');wake();}}
 document.addEventListener('visibilitychange',unhide);
 window.addEventListener('pagehide',()=>{pause();audio.sync(false);});

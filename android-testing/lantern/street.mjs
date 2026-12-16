@@ -1,4 +1,4 @@
-import {clamp,pt,lin,bag,chest,distance,gate} from './logic.mjs';
+import {clamp,pt,lin,bag,chest,distance,gate} from './logic.mjs?v=2';
 
 const round=Math.round, sin=Math.sin;
 const near=(a,b)=>Math.abs(a-b);
