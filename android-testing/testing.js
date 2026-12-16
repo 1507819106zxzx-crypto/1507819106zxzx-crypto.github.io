@@ -221,6 +221,7 @@
     document.querySelector(".choices").setAttribute("aria-label", ui[lang].apps);
     fader.setAttribute("aria-label", ui[lang].cross);
     movie.setAttribute("aria-label", "Deadshore Survivor · " + ui[lang].video);
+    document.getElementById("prologue").href = "./lantern/?lang=" + lang.split("-")[0];
     if (!session) mixState("listen");
     if (movie.hidden) showFilm(false);
     adjustFader();

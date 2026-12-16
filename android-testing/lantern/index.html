@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07151e">
+  <meta name="referrer" content="no-referrer">
+  <title>Last Light · Deadshore Survivor</title>
+  <meta name="description" content="Dodge the crowd and deliver water to Lin Xi in this short, playable preview of Deadshore Survivor. Keyboard and touch. No sign-in.">
+  <link rel="icon" href="art/icon.png" type="image/png">
+  <link rel="preload" href="art/shore.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="art/haitang.png" as="image">
+  <link rel="preload" href="art/lane.png" as="image">
+  <link rel="stylesheet" href="shore.css">
+  <script type="module" src="main.mjs"></script>
+</head>
+<body data-scene="title">
+  <noscript>JavaScript is needed to play. <a href="../?lang=en#deadshore">Android test</a></noscript>
+  <main id="stage" aria-label="Deadshore Survivor">
+    <canvas id="game" width="640" height="380" aria-label="Haitang"></canvas>
+    <div id="veil"></div>
+    <div id="wash"></div>
+    <header id="top">
+      <div class="brand"><img src="art/icon.png" alt="" width="48" height="48"><span>DEADSHORE<small>SURVIVOR</small></span></div>
+      <div id="vitals" hidden>
+        <div id="hearts"><canvas width="14" height="14" data-icon="item_hp"></canvas><canvas width="14" height="14" data-icon="item_hp"></canvas><canvas width="14" height="14" data-icon="item_hp"></canvas></div>
+        <div id="power"><i></i></div>
+      </div>
+      <div id="pockets" hidden><canvas data-icon="item_water" width="24" height="24"></canvas><canvas data-icon="item_battery" width="24" height="24"></canvas></div>
+      <div class="space"></div>
+      <div class="clock" id="clock" hidden>01:15</div>
+      <div id="settings">
+        <button id="sound" type="button" aria-pressed="false"><span id="speaker" aria-hidden="true"></span></button>
+        <label id="tongue">
+          <span id="langMark">EN</span><i aria-hidden="true"></i>
+          <select id="locale" aria-label="Language">
+            <option value="en" lang="en">English</option>
+            <option value="zh" lang="zh-CN">简体中文</option>
+            <option value="ja" lang="ja">日本語</option>
+            <option value="ru" lang="ru">Русский</option>
+          </select>
+        </label>
+      </div>
+      <button id="pause" hidden type="button"><i aria-hidden="true"></i></button>
+    </header>
+    <section id="opening" aria-labelledby="title">
+      <div class="overline"><i></i><span data-word="location"></span></div>
+      <h1 id="title" data-word="name"></h1>
+      <p class="pitch" data-word="pitch"></p>
+      <div id="choices">
+        <button type="button" id="normal" class="primary" disabled>
+          <canvas data-icon="item_water" width="24" height="24"></canvas><span data-word="standard"></span><time>01:15</time><i class="advance"></i>
+        </button>
+        <button type="button" id="hard" class="secondary" disabled>
+          <canvas data-icon="item_battery" width="24" height="24"></canvas><span data-word="overrun"></span><time>00:48</time><i class="advance"></i>
+        </button>
+      </div>
+      <button type="button" id="load" aria-live="polite">…</button>
+    </section>
+    <section id="hud" hidden>
+      <div class="hint" id="order">
+        <span id="step"></span><span id="mission" aria-live="polite"></span>
+      </div>
+      <div id="notice" role="status" hidden></div>
+      <button id="beacon" type="button">
+        <span id="arrow"></span><i id="pin"></i>
+      </button>
+      <div id="use-progress" hidden><i></i></div>
+      <div id="stick" aria-hidden="true"><span></span></div>
+      <div id="pad">
+        <button id="lure" class="act" type="button"><canvas data-icon="item_time" width="16" height="16"></canvas><span data-word="bell"></span><kbd>Q</kbd></button>
+        <button id="dash" class="act" type="button"><canvas data-icon="item_sprint" width="16" height="16"></canvas><span data-word="sprint"></span><kbd>Shift</kbd></button>
+        <button id="interact" class="act" type="button"><canvas id="action-icon" data-icon="item_search" width="24" height="24"></canvas><span id="action"></span><kbd>E</kbd></button>
+      </div>
+      <div class="keys"><kbd>WASD</kbd> <span data-word="walk"></span><b></b><span data-word="click"></span></div>
+    </section>
+    <section id="overlay" aria-labelledby="label" hidden>
+      <div class="overline"><i></i><span id="label"></span></div>
+      <h2 id="big"></h2>
+      <div id="message"><canvas id="face" width="56" height="50" data-icon="lin0"></canvas><p id="details"></p></div>
+      <p id="timing"></p>
+      <p id="record" hidden></p>
+      <div class="options">
+        <button id="again" type="button" class="primary"></button>
+        <button id="menu" type="button" class="secondary" data-word="back"></button>
+      </div>
+    </section>
+    <footer id="foot">
+      <span data-word="web"></span>
+      <a id="join" href="../?lang=en#deadshore"><span data-word="join"></span><i class="advance"></i></a>
+    </footer>
+  </main>
+</body>
+</html>
