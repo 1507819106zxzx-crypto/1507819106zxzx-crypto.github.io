@@ -1,7 +1,7 @@
 import {DT,Street,Run,MissionClock,clamp,pt,distance} from './logic.mjs?v=2';
-import {View} from './street.mjs?v=2';
+import {View} from './street.mjs?v=3';
 import {Sound} from './sound.mjs';
-import {words,language} from './words.mjs';
+import {words,language} from './words.mjs?v=3';
 
 const el=Object.fromEntries(Array.from(document.querySelectorAll('[id]')).map(n=>[n.id,n]));
 const text=(node,value)=>{if(node.textContent!==value)node.textContent=value;};
@@ -19,7 +19,7 @@ let notice=null,best=[Infinity,Infinity],lastStage=-1,lastHp=-1;
 const touchUI=()=>mobile.matches||view?.tall||view?.vw<=760;
 const audio=new Sound(()=>{refreshSound();if(mode==='play')announce('unavailable',1.8);else{text(el.load,w.unavailable);el.load.hidden=false;}});
 const image=async name=>{
-  const pic=new Image();pic.src='./art/'+name+'.png';await pic.decode();return pic;
+  const pic=new Image();pic.src='./art/'+name+'.png?v=3';await pic.decode();return pic;
 };
 const timeFmt=seconds=>{const s=Math.ceil(seconds);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
 const shortSec=seconds=>seconds.toFixed(1).replace('.',lang==='ru'?',':'.');
@@ -203,7 +203,7 @@ function tick(){
 }
 function paint(){
   if(!view)return;
-  view.frame(run,t,quiet.matches);
+  view.frame(run,t,quiet.matches,lang);
   if(mode==='play')updateHud();
 }
 function advance(ms){
@@ -314,7 +314,7 @@ el.load.addEventListener('click',()=>{if(failed)boot();});
 async function boot(){
   loading=true;failed=false;translate();
   try{
-    const [data,atlas,ground]=await Promise.all([fetch('./art/scene.json').then(res=>{if(!res.ok)throw Error('Scene missing');return res.json();}),image('lane'),image('haitang'),document.fonts.load('18px Shore')]);
+    const [data,atlas,ground]=await Promise.all([fetch('./art/scene.json?v=3').then(res=>{if(!res.ok)throw Error('Scene missing');return res.json();}),image('lane'),image('haitang'),document.fonts.load('18px Shore')]);
     street=new Street(data);view=new View(el.game,data,atlas,ground);
     document.querySelectorAll('[data-icon]').forEach(c=>view.icon(c,c.dataset.icon));
     resize();el.normal.disabled=el.hard.disabled=false;loading=false;

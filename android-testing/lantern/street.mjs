@@ -2,7 +2,11 @@ import {clamp,pt,lin,bag,chest,distance,gate} from './logic.mjs?v=2';
 
 const round=Math.round, sin=Math.sin;
 const near=(a,b)=>Math.abs(a-b);
-const signY={way:47,banner:41,gate0:77,porter:62};
+// Letter cels and their accessible captions come from the main game.
+// Resolve each visible plate for this frame, including paused/title frames.
+export function plateAt(sign,lang){
+  return sign[lang]??sign.en;
+}
 const layer=(w,h)=>{
   const c=document.createElement('canvas');
   c.width=w;c.height=h;
@@ -36,7 +40,7 @@ const titleZombies=[
   [472,2604,1,0],[576,2645,-1,1],[636,2692,-1,0],[463,2725,1,1],
   [547,2766,-1,0],[416,2755,1,0],[651,2756,-1,1]
 ];
-const fadeWords=(key)=>key.startsWith('tree')||key==='lamp'||key.startsWith('rise')||key==='gate0'||key==='banner';
+const fadeWords=key=>key.startsWith('tree')||key==='lamp';
 export class View {
   constructor(canvas,manifest,atlas,ground){
     this.canvas=canvas;this.ctx=canvas.getContext('2d',{alpha:false});
@@ -94,12 +98,6 @@ export class View {
     if(w<=0||h<=0)return;
     const c=this.ctx;c.fillStyle='#020c15a8';
     c.beginPath();c.ellipse(round(x),round(y),w,h,0,0,Math.PI*2);c.fill();
-  }
-  label(x,y,txt,tone,alpha){
-    const c=this.ctx;
-    c.textAlign='center';c.textBaseline='middle';c.font='12px Shore, monospace';c.globalAlpha=alpha;
-    c.fillStyle='#17212b';c.fillText(txt,x,y+1);
-    c.fillStyle=tone;c.fillText(txt,x,y);c.globalAlpha=1;
   }
   light(t,r){
     const c=this.ctx,m=this.sc,mask=this.shade;
@@ -167,7 +165,7 @@ export class View {
     const x=round(from.x)-this.x,y=round(from.y)-this.y;
     c.strokeStyle='#ffdb7c';c.strokeRect(x-3.5,y-3.5,7,7);
   }
-  frame(r,time,reduced=false){
+  frame(r,time,reduced=false,lang='en'){
     const t=reduced&&!r?1.7:time;
     this.camera(r,t,reduced);
     const now=r?r.hero:{x:521,y:2674,dx:-1,dy:.4,moving:false};
@@ -176,10 +174,10 @@ export class View {
     this.lights=[];
     c.drawImage(this.ground,this.x-this.data.area[0],this.y-this.data.area[1],W,H,0,0,W,H);
     c.fillStyle='#15517823';c.fillRect(0,0,W,H);
-    let queue=[];
+    const queue=[],visibleSigns=[];
     for(const line of this.data.scenery){
       const [key,wx,wy,w,h]=line,x=wx-this.x,y=wy-this.y;
-      const spr=this.s[key],half=spr[2]*.5+14;
+      const spr=this.s[key],half=Math.max(spr[2],line[8]?this.s[plateAt(line[8],lang)[0]][2]:0)*.5+14;
       if(x< -half||x>W+half||y< -8||y>H+spr[3]+10)continue;
       if(!key.startsWith('tree'))this.shadow(x,y,w*.82,h*.64);
       queue.push({type:'building',key,x,y,line});
@@ -205,23 +203,28 @@ export class View {
         const [,wx,wy,,,flip,dx,dy,sign]=line;
         const [, ,w,h]=this.s[key];
         let dim=false;
-        if(r&&fadeWords(key)){
+        const letters=sign&&plateAt(sign,lang);
+        if(r&&(sign||fadeWords(key))){
+          const extent=Math.max(w*.49+2,letters?this.s[letters[0]][2]*.5+10:0);
           for(const p of [now,r.target,...dead.filter(a=>a.seen)]){
-            if(!p||p.y>wy||wy-p.y>=h+5||near(p.x,wx)>w*.49+2)continue;
+            if(!p||p.y>wy||wy-p.y>=h+5||near(p.x,wx)>extent)continue;
             if(key==='gate0'&&near(p.x,wx)<51&&wy-p.y<18)continue;
             dim=true;break;
           }
         }
         const alpha=dim?.25:1;
         this.prop(key,x+dx,y+dy,flip,alpha);
-        if(signY[key])this.label(x,y-signY[key],key==='porter'?'门 卫':sign,key==='way'?'#fffbea':'#ffdb85',alpha);
+        if(sign){
+          const [cel,caption]=letters,sy=y-sign.offset;
+          this.prop(cel,x,sy,false,alpha);
+          if(x>=0&&x<W&&sy>=0&&sy<H)visibleSigns.push(caption);
+        }
         if(key==='gate0'){
           for(const dir of [-1,1]){
             this.bulb(x+dir*45,y-53,55,'hot',(.93+flash)*alpha);
             this.reflection(x+dir*45,y-6,reduced?0:t,35,false);
           }
         }else if(key.startsWith('rise')){
-          this.label(x,y-83,sign,'#ffe6a5',alpha);
           for(const dir of [-1,1])this.bulb(x+dir*31,y-40,39,'hot',.8*alpha);
           this.bulb(x,y-18,59,'lamp',r?.phase==='won'?.94:.41);
         }else if(key==='lamp'){
@@ -257,6 +260,12 @@ export class View {
         }
         this.prop('item_time',x,y);this.bulb(x,y,49,'ice',.8);
       }
+    }
+    const signs=visibleSigns.join(' · ');
+    if(signs!==this.description){
+      this.description=signs;
+      if(signs)this.canvas.setAttribute('aria-description',signs);
+      else this.canvas.removeAttribute('aria-description');
     }
     this.light(t,r);
     this.weather(t,reduced);

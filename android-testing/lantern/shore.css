@@ -1,5 +1,5 @@
 /* All positions use the visual viewport, including phones with a cutout. */
-@font-face{font-family:Shore;src:url("art/shore.woff2") format("woff2");font-display:swap}
+@font-face{font-family:Shore;src:url("art/shore.woff2?v=3") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;--ink:#07151e;--paper:#fff3cd;--gold:#ffb431;--ice:#74eee6;
   --line:#89b1b478;--fade:#a1c6c8;--left:max(env(safe-area-inset-left),clamp(20px,6.5vw,140px));
