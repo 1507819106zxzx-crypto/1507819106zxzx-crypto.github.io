@@ -177,7 +177,7 @@
     watch.querySelector("span").textContent = show ? ui[lang].close : ui[lang].watch;
     if (show) {
       videoMessage.textContent = "";
-      movie.src = "media/deadshore-" + lang.split("-")[0] + ".mp4";
+      movie.src = "media/deadshore-" + lang.split("-")[0] + ".mp4?v=136";
       movie.play().catch(() => {}); // Native controls remain available if playback needs another tap.
     } else if (movie.hasAttribute("src")) {
       movie.pause();
@@ -221,7 +221,13 @@
     document.querySelector(".choices").setAttribute("aria-label", ui[lang].apps);
     fader.setAttribute("aria-label", ui[lang].cross);
     movie.setAttribute("aria-label", "Deadshore Survivor · " + ui[lang].video);
-    document.getElementById("prologue").href = "./lantern/?lang=" + lang.split("-")[0];
+    const code = lang.split("-")[0];
+    const still = "media/deadshore-preview" + (code === "en" ? "" : "-" + code) + ".png?v=136";
+    if (poster.getAttribute("href") !== still) {
+      poster.href = still;
+      poster.querySelector("img").src = "media/deadshore-" + code + ".webp?v=136";
+    }
+    document.getElementById("prologue").href = "./lantern/?lang=" + code;
     if (!session) mixState("listen");
     if (movie.hidden) showFilm(false);
     adjustFader();
