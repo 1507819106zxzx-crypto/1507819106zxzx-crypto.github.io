@@ -34,6 +34,7 @@
   const ui = {
     en: {
       choose:"Choose an app to test", language:"Language", apps:"Apps", title:"Android closed test", join:"Join steps",
+      qr:"QR code", dismiss:"Close", scan:"Scan with your phone to open this task. To join the test, complete step 2 in Google Play.",
       enlarge:"Open full screenshot", listen:"Try the mix", stop:"Stop audio", loading:"Cancel loading",
       cross:"Crossfader, Solar Drift to Night Bloom", mid:"Centre", watch:"Watch gameplay · 19 s", close:"Close video",
       video:"Loot, a visit to apartment 202, the lift and a night at home. In-game music and effects.",
@@ -42,6 +43,7 @@
     },
     "zh-CN": {
       choose:"选择要测试的应用", language:"页面语言", apps:"应用", title:"安卓封闭测试", join:"报名步骤",
+      qr:"二维码", dismiss:"关闭", scan:"用手机扫码打开这个任务。请在第 2 步前往 Google Play 确认报名。",
       enlarge:"查看完整截图", listen:"试听混音", stop:"停止试听", loading:"取消加载",
       cross:"混音推杆，从 Solar Drift 到 Night Bloom", mid:"居中", watch:"看 19 秒游戏录屏", close:"关闭视频",
       video:"搜物资、拜访 202 室、乘电梯和安全屋的夜晚。含游戏音乐及音效。",
@@ -50,6 +52,7 @@
     },
     ja: {
       choose:"テストするアプリを選択", language:"ページの言語", apps:"アプリ", title:"Android クローズドテスト", join:"参加手順",
+      qr:"QRコード", dismiss:"閉じる", scan:"スマートフォンで読み取ると、この手順が開きます。テストに参加するには、手順 2 で Google Play の登録を完了してください。",
       enlarge:"スクリーンショットを拡大", listen:"ミックスを試聴", stop:"試聴を停止", loading:"読み込みを中止",
       cross:"クロスフェーダー、Solar Drift から Night Bloom", mid:"中央", watch:"プレイ映像を見る（19秒）", close:"動画を閉じる",
       video:"物資探し、202号室の訪問、エレベーター、夜の拠点。ゲームの音楽と効果音が流れます。",
@@ -58,6 +61,7 @@
     },
     ru: {
       choose:"Выберите приложение для теста", language:"Язык страницы", apps:"Приложения", title:"Закрытый тест Android", join:"Как войти",
+      qr:"QR-код", dismiss:"Закрыть", scan:"Отсканируйте код телефоном, чтобы открыть задание. Для участия подтвердите запись в Google Play на шаге 2.",
       enlarge:"Открыть снимок экрана", listen:"Послушать микс", stop:"Остановить", loading:"Отменить загрузку",
       cross:"Кроссфейдер от Solar Drift до Night Bloom", mid:"По центру", watch:"Смотреть игру · 19 с", close:"Закрыть видео",
       video:"Поиск припасов, визит в квартиру 202, лифт и ночь в убежище. Музыка и звуки из игры.",
@@ -240,6 +244,30 @@
     });
   }
 
+  const qr = document.getElementById("test-qr");
+  const qrButton = qr && typeof qr.showModal === "function"
+    ? document.getElementById("qr-trigger").content.firstElementChild.cloneNode(true)
+    : null;
+  if (qrButton) {
+    qrButton.addEventListener("click", () => {
+      resetMedia();
+      const app = pages[current];
+      const code = lang.split("-")[0];
+      const image = qr.querySelector("#qr-image");
+      // Only the public app slug and selected language belong in a handoff link.
+      qr.querySelector("#qr-name").textContent = app.querySelector("h2").textContent;
+      qr.querySelector("#qr-how").textContent = ui[lang].scan;
+      qr.querySelector("button").setAttribute("aria-label", ui[lang].dismiss);
+      qr.querySelector("#qr-url").textContent =
+        "https://1507819106zxzx-crypto.github.io/android-testing/?lang=" + code + "#" + app.id;
+      image.hidden = true;
+      image.onload = () => { image.hidden = false; };
+      image.onerror = () => { image.hidden = true; };
+      image.src = "media/qr/" + app.id + "-" + code + ".png";
+      qr.showModal();
+    });
+  }
+
   function choose(key, focusTitle) {
     const index = byKey(key);
     const next = index < 0 ? 0 : index;
@@ -253,6 +281,13 @@
     });
     const active = choices[current];
     const heading = pages[current].querySelector("h2");
+    if (qrButton) {
+      if (qr.open) qr.close();
+      qrButton.querySelector("span").textContent = ui[lang].qr;
+      qrButton.setAttribute("aria-label", ui[lang].qr + " · " + heading.textContent);
+      const meta = pages[current].querySelector(".meta");
+      if (qrButton.parentNode !== meta) meta.append(qrButton);
+    }
     picker.value = pages[current].id;
     badge.src = active.querySelector("img").src;
     if (focusTitle) {

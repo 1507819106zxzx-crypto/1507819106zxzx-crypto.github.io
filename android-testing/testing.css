@@ -48,9 +48,22 @@ html[lang="zh-CN"] h1,html[lang="zh-CN"] h3{letter-spacing:-.025em}
 .ready .sheet{margin:0;scroll-margin-top:420px}
 .mobile-bar,.switcher{display:none}
 .guide{grid-area:1/1/2/2;padding:clamp(26px,3vw,42px);display:flex;flex-direction:column;align-items:stretch}
-.meta{gap:10px;color:var(--muted);font-size:13px;font-weight:520}
+.meta{gap:6px 10px;color:var(--muted);font-size:13px;font-weight:520;flex-wrap:wrap}
 .meta i{background:#9cae9f;width:4px;height:4px}
 .meta b{font-weight:630}
+.qr-trigger,#test-qr button{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;color:var(--deep);background:#edf3eb;border:none;border-radius:12px}
+.qr-trigger{margin:-8px 0 -6px auto;padding:6px 11px;gap:7px;font-weight:670;white-space:nowrap}
+.qr-trigger:hover,#test-qr button:hover{background:#def6cc}
+#test-qr{width:min(390px,92vw);max-height:90vh;border:none;border-radius:20px;color:var(--text);padding:23px;box-shadow:0 20px 70px #102f292e}
+#test-qr:not([open]){display:none}
+#test-qr::backdrop{background:#09231fb5}
+#test-qr form{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#qr-name{font-size:22px;line-height:1.18;letter-spacing:-.03em;overflow-wrap:anywhere}
+#qr-how{margin:14px 0 5px;font-size:15px}
+#qr-image{margin:auto;height:auto;image-rendering:pixelated}
+#qr-url{background:var(--paper);color:var(--deep);font:13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;border-radius:10px;padding:10px;user-select:all}
+@media(max-width:419px){.qr-trigger{padding:6px}.qr-trigger span{display:none}#test-qr{padding:18px}}
+@media(forced-colors:active){#test-qr,.qr-trigger,#test-qr button{border:1px solid ButtonText}}
 .guide h2{line-height:1.09;font-size:clamp(31px,3.1vw,43px);letter-spacing:-.056em;margin:5px 0 23px;overflow-wrap:anywhere}
 .guide h3{font-size:18px;font-weight:700;line-height:1.3;letter-spacing:-.45px;color:var(--accent)}
 .task p{line-height:1.53;font-size:16px;margin-top:7px}
