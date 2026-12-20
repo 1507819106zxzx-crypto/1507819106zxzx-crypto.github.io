@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>鼾迹 · 使用指南与支持</title>
+<style>
+:root{color-scheme:dark;--paper:#091324;--type:#e5edf7;--accent:#83e6d1;--muted:#b2c4d6;--rule:#273953;--panel:#11213a}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--paper:#f7fafb;--type:#162844;--accent:#00665d;--muted:#475e71;--rule:#cbd9e3;--panel:#e5f3f2}}
+*{box-sizing:border-box}body{margin:auto;max-width:780px;padding:0 24px;font:1rem/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;background:var(--paper);color:var(--type)}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:21px 0;color:var(--muted);font-size:.94rem}
+header{border-bottom:1px solid var(--rule)}header strong{font-weight:600;display:flex;align-items:center;gap:11px;color:var(--type)}
+.moon{display:block;width:22px;height:22px;box-shadow:inset 7px -5px var(--accent);border-radius:50%}
+a{color:var(--accent);text-underline-offset:.22em;overflow-wrap:anywhere}
+h1,h2{line-height:1.35;letter-spacing:.01em}h1{font-size:clamp(1.95rem,6vw,2.8rem);margin:.25em 0 .45em}h2{font-size:1.32rem;margin:0 0 1em}p,ol{margin:.65em 0}ol{padding-left:1.45em}li{margin:.6em 0}
+.kicker{color:var(--accent);font-size:.92rem;margin:3em 0 0}.intro{font-size:1.14rem;color:var(--muted);margin:0 0 2em}
+section{border-top:1px solid var(--rule);padding:1.75em 0}section.contact{border:0;border-radius:18px;padding:1.35em;background:var(--panel)}
+summary,.email{cursor:pointer;color:var(--accent);font-weight:600}summary{padding:.72em 0}details+details{border-top:1px solid var(--rule)}details p{margin-top:0;color:var(--muted)}footer{margin:10px 0 32px}
+</style></head><body>
+<header><strong><span class="moon" aria-hidden="true"></span>鼾迹　EchoNight</strong><a href="privacy.html">隐私政策</a></header>
+<main><p class="kicker">iPhone 使用指南</p>
+<h1>鼾迹支持</h1>
+<p class="intro">睡前开始，醒来回听。你的夜间录音由 iPhone 本机处理。</p>
+<section><h2>第一次使用</h2>
+<ol><li>把手机放在通风、平稳的床头柜上，保持麦克风无遮挡。请先征得同一空间内其他人的同意。</li>
+<li>在「记录」页选择时长和灵敏度。如果不想保存声音，请关闭「保存疑似鼾声片段」。</li>
+<li>轻点「开始记录」，看完说明后再确认。首次录音需要允许麦克风权限。确认出现「正在记录」后可以锁屏。</li>
+<li>轻点「结束记录」并确认，或等计时结束。在「报告」里查看时间线，回听已保存的片段。</li></ol></section>
+<section><h2>常见问题</h2>
+<details open><summary>没有录音，怎么先试用？</summary><p>在「报告」→「历史记录」中打开示例报告，可试听公开样本。示例不会写入你的个人趋势，也不需要麦克风权限。</p></details>
+<details><summary>为什么显示「仅统计」？</summary><p>仅统计模式不会把声音写成录音文件。保存开启时每次最多保存 120 段，剩余空间不足或写入失败也可能只有统计结果。事后打开保存开关无法找回未保存的声音。</p></details>
+<details><summary>记录没有开始，或半夜中断了？</summary><p>请到「设置」→「隐私与安全性」→「麦克风」检查鼾迹的访问权限。保持电量和存储空间充足。来电、系统收回音频资源、强制退出都可能中断记录。中断后的报告可能只包含部分内容。</p></details>
+<details><summary>如何查看或删除旧记录？</summary><p>在「报告」→「历史记录」选择日期，在报告底部点「删除本次记录与录音」并确认。对应的声音、自评和统计会一起删除，无法通过本应用恢复。正在记录时，请先结束记录。</p></details>
+<details><summary>如何理解鼾声占比？</summary><p>占比等于疑似鼾声的累计时长除以实际分析时长。背景声、说话、手机位置和他人鼾声都可能影响识别。段数不能作为呼吸事件次数，也不表示病情。鼾迹不能诊断、排除或治疗睡眠呼吸暂停。若有健康疑虑，请咨询医生。</p>
+<p>参考资料　<a href="https://www.nhlbi.nih.gov/health/sleep-apnea/symptoms" rel="noreferrer">美国国立心肺血液研究所</a> · <a href="https://www.nhs.uk/symptoms/snoring/" rel="noreferrer">英国 NHS</a></p></details></section>
+<section class="contact"><h2>联系开发者</h2><p>欢迎发送问题和建议。注明 iPhone 型号、iOS 版本、鼾迹版本和出现问题的操作即可。请勿附上私人录音、健康信息、账号密码或验证码。</p><a class="email" href="mailto:1507819106zxzx@gmail.com">1507819106zxzx@gmail.com</a></section></main>
+<footer><span>鼾迹 · iPhone 版</span><a href="privacy.html">查看隐私政策</a></footer></body></html>
