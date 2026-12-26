@@ -37,7 +37,7 @@
       qr:"QR code", dismiss:"Close", scan:"Scan with your phone to open this task. To join the test, complete step 2 in Google Play.",
       enlarge:"Open full screenshot", listen:"Try the mix", stop:"Stop audio", loading:"Cancel loading",
       cross:"Crossfader, Solar Drift to Night Bloom", mid:"Centre", watch:"Watch gameplay · 19 s", close:"Close video",
-      video:"Loot, a visit to apartment 202, the lift and a night at home. In-game music and effects.",
+      video:"Pine Drive 101 to the bridge by pickup. In-game music and effects.",
       unavailable:"Preview unavailable. You can still join through Google Play.",
       body:"App version\nAndroid version and device\nWhat I tried\nWhat happened"
     },
@@ -46,7 +46,7 @@
       qr:"二维码", dismiss:"关闭", scan:"用手机扫码打开这个任务。请在第 2 步前往 Google Play 确认报名。",
       enlarge:"查看完整截图", listen:"试听混音", stop:"停止试听", loading:"取消加载",
       cross:"混音推杆，从 Solar Drift 到 Night Bloom", mid:"居中", watch:"看 19 秒游戏录屏", close:"关闭视频",
-      video:"搜物资、拜访 202 室、乘电梯和安全屋的夜晚。含游戏音乐及音效。",
+      video:"从松岭路 101 号开皮卡过桥。含游戏音乐及音效。",
       unavailable:"暂时无法播放，仍可通过 Google Play 报名。",
       body:"应用版本\n安卓版本和机型\n我尝试的操作\n实际结果"
     },
@@ -55,7 +55,7 @@
       qr:"QRコード", dismiss:"閉じる", scan:"スマートフォンで読み取ると、この手順が開きます。テストに参加するには、手順 2 で Google Play の登録を完了してください。",
       enlarge:"スクリーンショットを拡大", listen:"ミックスを試聴", stop:"試聴を停止", loading:"読み込みを中止",
       cross:"クロスフェーダー、Solar Drift から Night Bloom", mid:"中央", watch:"プレイ映像を見る（19秒）", close:"動画を閉じる",
-      video:"物資探し、202号室の訪問、エレベーター、夜の拠点。ゲームの音楽と効果音が流れます。",
+      video:"松嶺通り 101 番地で拠点を作り、車で橋を渡ります。ゲームの音楽と効果音が流れます。",
       unavailable:"プレビューを再生できません。Google Play からご参加いただけます。",
       body:"アプリのバージョン\nAndroid バージョンと端末名\n試した操作\n結果"
     },
@@ -64,7 +64,7 @@
       qr:"QR-код", dismiss:"Закрыть", scan:"Отсканируйте код телефоном, чтобы открыть задание. Для участия подтвердите запись в Google Play на шаге 2.",
       enlarge:"Открыть снимок экрана", listen:"Послушать микс", stop:"Остановить", loading:"Отменить загрузку",
       cross:"Кроссфейдер от Solar Drift до Night Bloom", mid:"По центру", watch:"Смотреть игру · 19 с", close:"Закрыть видео",
-      video:"Поиск припасов, визит в квартиру 202, лифт и ночь в убежище. Музыка и звуки из игры.",
+      video:"На пикапе от дома 101 на Сосновой улице через мост. Музыка и звуки игры.",
       unavailable:"Превью недоступно. Записаться на тест можно в Google Play.",
       body:"Версия приложения\nВерсия Android и модель устройства\nЧто я попробовал(а)\nРезультат"
     }
@@ -181,7 +181,7 @@
     watch.querySelector("span").textContent = show ? ui[lang].close : ui[lang].watch;
     if (show) {
       videoMessage.textContent = "";
-      movie.src = "media/deadshore-" + lang.split("-")[0] + ".mp4?v=136";
+      movie.src = "media/deadshore-" + lang.split("-")[0] + ".mp4?v=141";
       movie.play().catch(() => {}); // Native controls remain available if playback needs another tap.
     } else if (movie.hasAttribute("src")) {
       movie.pause();
@@ -226,10 +226,10 @@
     fader.setAttribute("aria-label", ui[lang].cross);
     movie.setAttribute("aria-label", "Deadshore Survivor · " + ui[lang].video);
     const code = lang.split("-")[0];
-    const still = "media/deadshore-preview" + (code === "en" ? "" : "-" + code) + ".png?v=136";
+    const still = "media/deadshore-preview" + (code === "en" ? "" : "-" + code) + ".png?v=141";
     if (poster.getAttribute("href") !== still) {
       poster.href = still;
-      poster.querySelector("img").src = "media/deadshore-" + code + ".webp?v=136";
+      poster.querySelector("img").src = "media/deadshore-" + code + ".webp?v=141";
     }
     document.getElementById("prologue").href = "./lantern/?lang=" + code;
     if (!session) mixState("listen");
