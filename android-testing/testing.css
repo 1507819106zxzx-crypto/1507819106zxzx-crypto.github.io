@@ -217,3 +217,30 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);f
 }
 @media(forced-colors:active){.mix input{appearance:auto}.audition,.choice,.language button{border:1px solid ButtonText}}
 @media(prefers-reduced-motion:no-preference){.steps a{transition:background .14s,border-color .14s}.art img{transition:transform .22s}.art a:hover img{transform:scale(1.018)}}
+
+.snowisle{--tint:#dcebea;--accent:#1f606c}
+.snowisle .art{grid-template-columns:minmax(0,1fr);color:#f6fcff;background:linear-gradient(152deg,#234955,#0e2a36 85%)}
+.snowisle .art:before{background:radial-gradient(circle at 50% 42%,#76b4bf55,transparent 66%),radial-gradient(#eefaff88 .8px,transparent 1px);background-size:auto,19px 19px;opacity:.34}
+.snowisle .art:after{background:none;box-shadow:0 0 0 1px #c3f2f21e,0 0 0 35px #accdcf0a,0 0 0 70px #c3f2f208}
+.isle-tutorial{width:min(91%,515px);container-type:inline-size}
+.isle-label{font-size:14px;font-weight:700;color:#e2f2f3;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.isle-label:after{content:"";height:1px;flex:1;background:#d3e9ef50}
+.isle-pages figure{margin:0}
+.isle-pages figure + figure{margin-top:16px}
+.ready .isle-pages{display:grid;grid-template-columns:minmax(0,1fr)}
+.ready .isle-pages figure{grid-area:1/1;margin:0}
+.isle-pages figure[aria-hidden="true"]{visibility:hidden}
+.isle-pages bdi{white-space:nowrap;color:#ffe1a3;font-weight:640}
+.snowisle .art figure a{width:100%;border-color:#0c1d23;box-shadow:0 10px 24px #051e2880}
+.isle-pages figcaption{font-size:14px;line-height:1.58;margin:15px 2px 0;text-wrap:pretty}
+.isle-tabs{margin-top:15px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.isle-tabs button{min-height:42px;padding:5px 1px;border:1px solid #a3c8d385;border-radius:9px;background:#163a46;color:#f1fbff;font:inherit;font-size:13px;line-height:1.22;font-weight:650;cursor:pointer}
+.isle-tabs button:hover{background:#2d5660}
+.isle-tabs button[aria-pressed=true]{color:#132f37;background:#ffda8b;border-color:#ffda8b;font-weight:750}
+.isle-tabs button:focus-visible,.snowisle .art figure a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+html[lang="zh-CN"] .snowisle .guide h2,html[lang="zh-CN"] .deadshore .guide h2{font-size:clamp(23px,2.35vw,32px);line-height:1.23;letter-spacing:-.03em;text-wrap:balance}
+html[lang="zh-CN"] .choice b[data-short-zh]{letter-spacing:0}
+@container(max-width:263px){.isle-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:305px){html[lang="ru"] .isle-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.isle-label{margin-bottom:9px}.isle-tabs{margin-top:10px}.isle-tabs button{min-height:44px}.isle-pages figcaption{margin-top:10px;font-size:13px}.isle-tutorial{width:min(90%,475px)}}
+@media(forced-colors:active){.isle-tabs button[aria-pressed=true]{border:3px solid Highlight}}

@@ -22,7 +22,13 @@
   catalog.prepend(mobileBar);
   const langBar = document.querySelector(".language");
   const languageButtons = Array.from(langBar.querySelectorAll("[data-lang]"));
-  const preview = pages.map(page => page.querySelector(".art img"));
+  const preview = Array.from(catalog.querySelectorAll(".sheet .art a > img"));
+  const localizedNames = pages.flatMap((page, index) => {
+    const heading = page.querySelector("h2[data-title-zh]");
+    const short = choices[index].querySelector("[data-short-zh]");
+    return heading && short ? [{heading, short, option:picker.options[index],
+      title:heading.textContent, label:short.textContent}] : [];
+  });
   const feedback = document.getElementById("feedback");
   const mail = document.getElementById("mail");
   const mailbox = mail.getAttribute("href");
@@ -212,6 +218,38 @@
   });
   window.addEventListener("pagehide", resetMedia);
 
+  // Leave all four captions readable if the guide loads without scripting.
+  const stages = document.querySelector(".isle-tabs");
+  const stageButtons = Array.from(stages.querySelectorAll("button"));
+  function showStage(currentStep) {
+    stageButtons.forEach((button, index) => {
+      const selected = index === currentStep;
+      const figure = document.getElementById(button.getAttribute("aria-controls"));
+      figure.setAttribute("aria-hidden", String(!selected));
+      figure.inert = !selected;
+      button.setAttribute("aria-pressed", String(selected));
+    });
+  }
+  stageButtons.forEach((button, index) => {
+    button.addEventListener("click", () => showStage(index));
+    button.addEventListener("keydown", event => {
+      const count = stageButtons.length;
+      let next;
+      switch (event.key) {
+        case "ArrowLeft": next = (index + count - 1) % count; break;
+        case "ArrowRight": next = (index + 1) % count; break;
+        case "Home": next = 0; break;
+        case "End": next = count - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      stageButtons[next].focus();
+      showStage(next);
+    });
+  });
+  showStage(0);
+  stages.hidden = false;
+
   function setLanguage() {
     const ask = new URL(location.href).searchParams.get("lang");
     const key = (ask || navigator.language || "en").toLowerCase().split("-")[0];
@@ -219,12 +257,17 @@
     if (lang !== next) resetMedia();
     lang = next;
     document.documentElement.lang = lang;
+    for (const {heading, short, option, title, label} of localizedNames) {
+      heading.textContent = lang === "zh-CN" ? heading.dataset.titleZh : title;
+      short.textContent = lang === "zh-CN" ? short.dataset.shortZh : label;
+      option.textContent = short.textContent;
+    }
     langBar.setAttribute("aria-label", ui[lang].language);
     picker.setAttribute("aria-label", ui[lang].choose);
     jump.textContent = ui[lang].join;
     document.querySelector(".choices").setAttribute("aria-label", ui[lang].apps);
     fader.setAttribute("aria-label", ui[lang].cross);
-    movie.setAttribute("aria-label", "Deadshore Survivor · " + ui[lang].video);
+    movie.setAttribute("aria-label", document.getElementById("name-deadshore").textContent + " · " + ui[lang].video);
     const code = lang.split("-")[0];
     const still = "media/deadshore-preview" + (code === "en" ? "" : "-" + code) + ".png?v=141";
     if (poster.getAttribute("href") !== still) {
